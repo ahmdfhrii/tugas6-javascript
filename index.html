@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<h2>Manajemen Data User</h2>
+
+<button onclick="lihat()">Lihat Data</button>
+<button onclick="tambah()">Tambah Data</button>
+<input type="number" id="hapusIndex" placeholder="Index hapus">
+<button onclick="hapus()">Hapus Data</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Umur</th>
+            <th>Alamat</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="tabelData"></tbody>
+</table>
+
+<script type="module">
+import data from './data.js';
+
+// tampilkan data
+window.lihat = function() {
+    let tabel = document.getElementById("tabelData");
+    tabel.innerHTML = "";
+
+    data.map((item, index) => {
+        tabel.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.nama}</td>
+                <td>${item.umur}</td>
+                <td>${item.alamat}</td>
+                <td>${item.email}</td>
+            </tr>
+        `;
+    });
+};
+
+// tambah data (minimal 2)
+window.tambah = function() {
+    data.push(
+        { nama: "Kevin", umur: 26, alamat: "Bali", email: "kevin@gmail.com" },
+        { nama: "Lina", umur: 19, alamat: "Yogyakarta", email: "lina@gmail.com" }
+    );
+
+    alert("Data berhasil ditambahkan!");
+    lihat();
+};
+
+// hapus data
+window.hapus = function() {
+    let index = document.getElementById("hapusIndex").value;
+
+    if (index === "") {
+        alert("Masukkan index!");
+        return;
+    }
+
+    data.splice(index - 1, 1);
+    alert("Data berhasil dihapus!");
+    lihat();
+};
+
+// load awal
+lihat();
+</script>
+</body>
